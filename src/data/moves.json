@@ -1,0 +1,25 @@
+{
+  "_comment": "Common competitive moves. Extended data is fetched from PokéAPI at runtime.",
+  "moves": [
+    { "id": 53,  "name": "Flamethrower",    "type": "Fire",     "category": "Special",  "power": 90,  "accuracy": 100, "pp": 15, "priority": 0, "description": "A strong fire attack with a 10% chance to burn." },
+    { "id": 87,  "name": "Thunderbolt",     "type": "Electric", "category": "Special",  "power": 90,  "accuracy": 100, "pp": 15, "priority": 0, "description": "A strong electric attack with a 10% chance to paralyze." },
+    { "id": 58,  "name": "Ice Beam",        "type": "Ice",      "category": "Special",  "power": 90,  "accuracy": 100, "pp": 10, "priority": 0, "description": "An icy beam with a 10% chance to freeze." },
+    { "id": 89,  "name": "Earthquake",      "type": "Ground",   "category": "Physical", "power": 100, "accuracy": 100, "pp": 10, "priority": 0, "description": "A powerful ground attack. Hits all adjacent in Doubles." },
+    { "id": 94,  "name": "Psychic",         "type": "Psychic",  "category": "Special",  "power": 90,  "accuracy": 100, "pp": 10, "priority": 0, "description": "Strong psychic attack with a 10% chance to lower Sp. Def." },
+    { "id": 192, "name": "Surf",            "type": "Water",    "category": "Special",  "power": 90,  "accuracy": 100, "pp": 15, "priority": 0, "description": "Hits all adjacent Pokémon in Doubles." },
+    { "id": 224, "name": "Moonblast",       "type": "Fairy",    "category": "Special",  "power": 95,  "accuracy": 100, "pp": 15, "priority": 0, "description": "30% chance to lower opponent's Sp. Atk." },
+    { "id": 304, "name": "Hyper Voice",     "type": "Normal",   "category": "Special",  "power": 90,  "accuracy": 100, "pp": 10, "priority": 0, "description": "Sound-based move that bypasses Substitutes." },
+    { "id": 416, "name": "Close Combat",    "type": "Fighting", "category": "Physical", "power": 120, "accuracy": 100, "pp": 5,  "priority": 0, "description": "Lowers the user's Defense and Sp. Def by 1 each." },
+    { "id": 337, "name": "Draco Meteor",   "type": "Dragon",   "category": "Special",  "power": 130, "accuracy": 90,  "pp": 5,  "priority": 0, "description": "Harshly lowers the user's Sp. Atk by 2." },
+    { "id": 438, "name": "Stone Edge",     "type": "Rock",     "category": "Physical", "power": 100, "accuracy": 80,  "pp": 5,  "priority": 0, "description": "High critical-hit ratio." },
+    { "id": 444, "name": "Dragon Claw",    "type": "Dragon",   "category": "Physical", "power": 80,  "accuracy": 100, "pp": 15, "priority": 0, "description": "A reliable physical Dragon attack." },
+    { "id": 451, "name": "Shadow Ball",    "type": "Ghost",    "category": "Special",  "power": 80,  "accuracy": 100, "pp": 15, "priority": 0, "description": "20% chance to lower opponent's Sp. Def." },
+    { "id": 469, "name": "Dark Pulse",     "type": "Dark",     "category": "Special",  "power": 80,  "accuracy": 100, "pp": 15, "priority": 0, "description": "20% chance to flinch." },
+    { "id": 473, "name": "Flash Cannon",   "type": "Steel",    "category": "Special",  "power": 80,  "accuracy": 100, "pp": 10, "priority": 0, "description": "10% chance to lower opponent's Sp. Def." },
+    { "id": 533, "name": "Bulldoze",       "type": "Ground",   "category": "Physical", "power": 60,  "accuracy": 100, "pp": 20, "priority": 0, "description": "Lowers all adjacent Pokémon's Speed by 1. Useful in Doubles." },
+    { "id": 585, "name": "Volt Switch",    "type": "Electric", "category": "Special",  "power": 70,  "accuracy": 100, "pp": 20, "priority": 0, "description": "Deals damage then user switches out." },
+    { "id": 588, "name": "Boomburst",      "type": "Normal",   "category": "Special",  "power": 140, "accuracy": 100, "pp": 10, "priority": 0, "description": "Extremely powerful sound move that hits all adjacent." },
+    { "id": 796, "name": "Collision Course","type": "Fighting","category": "Physical", "power": 100, "accuracy": 100, "pp": 5,  "priority": 0, "description": "Koraidon's signature. Power is boosted if super effective." },
+    { "id": 797, "name": "Electro Drift",  "type": "Electric", "category": "Special",  "power": 100, "accuracy": 100, "pp": 5,  "priority": 0, "description": "Miraidon's signature. Power is boosted if super effective." }
+  ]
+}

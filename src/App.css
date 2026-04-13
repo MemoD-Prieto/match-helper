@@ -1,0 +1,192 @@
+/* ─── Reset & variables ────────────────────────────────────────────────────── */
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --surface2: #0f3460;
+  --accent: #e94560;
+  --text: #eaeaea;
+  --text-muted: #8892a4;
+  --border: rgba(255,255,255,0.08);
+  --radius: 8px;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+}
+
+/* ─── App shell ─────────────────────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.app-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.tab-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.tab-btn--active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.app-main { flex: 1; padding: 1.25rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────────── */
+button { font-family: var(--font); cursor: pointer; }
+.btn-primary   { background: var(--accent); color: #fff; border: none; padding: 0.5rem 1.1rem; border-radius: var(--radius); font-weight: 600; }
+.btn-secondary { background: var(--surface2); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: var(--radius); }
+.btn-outline   { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: var(--radius); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── Pokémon card ──────────────────────────────────────────────────────────── */
+.pokemon-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pokemon-card__header { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 0.75rem; }
+.pokemon-card__name   { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.pokemon-card__types  { display: flex; gap: 4px; margin-bottom: 0.3rem; }
+.pokemon-card__abilities { font-size: 0.8rem; color: var(--text-muted); }
+.pokemon-card__bst { font-size: 0.8rem; color: var(--text-muted); text-align: right; margin-top: 0.25rem; }
+
+.pokemon-card__toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.pokemon-card__weaknesses { margin-top: 0.75rem; }
+.weakness-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
+.weakness-row__label { font-size: 0.75rem; color: var(--text-muted); min-width: 150px; }
+.weakness-row__badges { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* Stat bars */
+.pokemon-card__stats { display: flex; flex-direction: column; gap: 4px; }
+.stat-row { display: grid; grid-template-columns: 40px 36px 1fr; gap: 6px; align-items: center; }
+.stat-row__label { font-size: 0.72rem; color: var(--text-muted); text-align: right; }
+.stat-row__value { font-size: 0.78rem; font-weight: 600; text-align: right; }
+.stat-row__bar-bg { background: rgba(255,255,255,0.07); border-radius: 4px; height: 8px; overflow: hidden; }
+.stat-row__bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+
+/* ─── Battle Tracker ────────────────────────────────────────────────────────── */
+.battle-tracker__header {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 1rem; margin-bottom: 1.25rem;
+  background: var(--surface); padding: 0.75rem 1rem;
+  border-radius: var(--radius); border: 1px solid var(--border);
+}
+.battle-tracker__header h2 { font-size: 1.2rem; min-width: 80px; }
+.battle-tracker__header label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted); }
+.battle-tracker__header select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
+
+.battle-tracker__sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 700px) { .battle-tracker__sides { grid-template-columns: 1fr; } }
+
+.battle-side h3 { margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.battle-side--opponent h3 { color: var(--accent); }
+.empty-hint { color: var(--text-muted); font-size: 0.85rem; padding: 0.75rem; border: 1px dashed var(--border); border-radius: var(--radius); text-align: center; }
+
+/* Slot row */
+.slot-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.slot-row--fainted { opacity: 0.4; }
+.slot-row__info { display: flex; flex-direction: column; gap: 3px; min-width: 100px; }
+.slot-row__hp { flex: 1; min-width: 140px; }
+.hp-bar-bg { background: rgba(255,255,255,0.07); border-radius: 4px; height: 10px; overflow: hidden; margin-bottom: 4px; }
+.hp-bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+.slot-row__hp button { background: var(--surface2); color: var(--text); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
+
+.slot-row__boosts { display: flex; gap: 4px; flex-wrap: wrap; }
+.boost-ctrl { display: flex; align-items: center; gap: 2px; background: rgba(255,255,255,0.04); border-radius: 4px; padding: 2px 4px; }
+.boost-ctrl button { background: none; border: none; color: var(--text-muted); font-size: 1rem; line-height: 1; padding: 0 2px; }
+.boost-ctrl span { font-size: 0.72rem; min-width: 44px; text-align: center; }
+
+/* ─── Damage Calc ───────────────────────────────────────────────────────────── */
+.damage-calc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.damage-calc h3 { margin-bottom: 1rem; }
+.damage-calc__inputs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.damage-calc__inputs label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--text-muted); }
+.damage-calc__inputs select, .damage-calc__inputs input[type=text] {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 4px; padding: 4px 8px; min-width: 180px;
+}
+.checkbox-label { flex-direction: row !important; align-items: center; gap: 6px !important; }
+.damage-calc__result { border-top: 1px solid var(--border); padding-top: 1rem; }
+.damage-range { font-size: 1.4rem; font-weight: 700; }
+.avg { font-size: 0.9rem; color: var(--text-muted); }
+.ko-badge { display: inline-block; background: #e74c3c; color: #fff; padding: 2px 10px; border-radius: 4px; font-weight: 700; margin-top: 0.4rem; }
+.ko-badge--possible { background: #e67e22; }
+.rolls { font-size: 0.75rem; color: var(--text-muted); font-family: monospace; }
+
+/* ─── Search ────────────────────────────────────────────────────────────────── */
+.search-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.search-bar input { flex: 1; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.75rem; font-size: 1rem; }
+.add-buttons { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.error { color: #e74c3c; margin: 0.5rem 0; }
+.hint { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+/* ─── Type chart ────────────────────────────────────────────────────────────── */
+.type-chart-scroll { overflow-x: auto; margin: 1rem 0; }
+.type-chart-table { border-collapse: collapse; font-size: 0.72rem; }
+.type-chart-table th, .type-chart-table td { border: 1px solid rgba(255,255,255,0.05); padding: 3px 4px; white-space: nowrap; }
+.type-chart-table thead th { background: var(--surface); position: sticky; top: 0; }
+.type-chart-legend { display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.8rem; }
+.type-chart-legend span { padding: 3px 10px; border-radius: 4px; color: #fff; }
+
+/* ─── Damage quick-pick ─────────────────────────────────────────────────────── */
+.damage-quick-pick {
+  background: var(--surface2);
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.quick-pick-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.quick-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 3px 10px; border-radius: 4px; font-size: 0.8rem; }
+.quick-btn--selected { background: var(--accent); border-color: var(--accent); color: #fff; }

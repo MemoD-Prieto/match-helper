@@ -1,0 +1,18 @@
+/* Global baseline — App.css handles component styles */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #1a1a2e;
+  color: #eaeaea;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: #e94560; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+select, input, button { font-family: inherit; }
